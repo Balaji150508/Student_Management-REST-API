@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Student Management API",
+    "description": "Complete test collection for the Student Management REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/students" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/health"
+      }
+    },
+    {
+      "name": "Register Student",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"9876543210\",\n  \"age\": 20,\n  \"student_id\": \"STU2024001\",\n  \"course\": \"Computer Science\",\n  \"year\": \"2nd\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Register Student 2",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Smith\",\n  \"email\": \"jane@example.com\",\n  \"phone\": \"8765432109\",\n  \"age\": 21,\n  \"student_id\": \"STU2024002\",\n  \"course\": \"Information Technology\",\n  \"year\": \"3rd\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Register - Invalid (empty title)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"bad\",\n  \"phone\": \"\",\n  \"age\": 10,\n  \"student_id\": \"\",\n  \"course\": \"\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Register - Duplicate Email",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Duplicate Test\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"1234567890\",\n  \"age\": 22,\n  \"student_id\": \"STU2024099\",\n  \"course\": \"Mechanical\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "Get Students - With Pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}?page=1&limit=5"
+      }
+    },
+    {
+      "name": "Get Students - Search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}?search=john"
+      }
+    },
+    {
+      "name": "Get Students - Filter by Course",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}?course=Computer Science"
+      }
+    },
+    {
+      "name": "Get Students - Sort by Name ASC",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}?sort=name&order=asc"
+      }
+    },
+    {
+      "name": "Get Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/stats"
+      }
+    },
+    {
+      "name": "Get Student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/1"
+      }
+    },
+    {
+      "name": "Get Student - Not Found",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/999"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/1",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe Updated\",\n  \"email\": \"john.updated@example.com\",\n  \"phone\": \"9876543210\",\n  \"age\": 21,\n  \"student_id\": \"STU2024001\",\n  \"course\": \"Computer Science\",\n  \"year\": \"3rd\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update - Not Found",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/999",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ghost\",\n  \"email\": \"ghost@example.com\",\n  \"phone\": \"0000000000\",\n  \"age\": 20,\n  \"student_id\": \"STU0000\",\n  \"course\": \"None\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/2"
+      }
+    },
+    {
+      "name": "Delete - Not Found",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/999"
+      }
+    }
+  ]
+}

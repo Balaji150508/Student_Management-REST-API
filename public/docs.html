@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Docs — Student Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Variables ─────────────────────────────── */
+:root {
+  --primary: #7C3AED;
+  --primary-hover: #6D28D9;
+  --primary-light: #EDE9FE;
+  --primary-50: rgba(124,58,237,.08);
+  --gradient: linear-gradient(135deg,#7C3AED 0%,#4F46E5 50%,#818CF8 100%);
+  --gradient-soft: linear-gradient(135deg,rgba(124,58,237,.08) 0%,rgba(79,70,229,.03) 100%);
+  --bg: #F5F3FF;
+  --bg-pattern: radial-gradient(circle at 15% 15%,rgba(124,58,237,.04) 0%,transparent 50%),radial-gradient(circle at 85% 85%,rgba(79,70,229,.03) 0%,transparent 50%);
+  --surface: #fff;
+  --surface-hover: #F9FAFB;
+  --surface-glass: rgba(255,255,255,.8);
+  --border: #E5E7EB;
+  --border-light: #F3F4F6;
+  --text: #111827;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --shadow: 0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --transition: .2s cubic-bezier(.4,0,.2,1);
+  --code-bg: #F8F7FF;
+  --code-border: #E9E5F5;
+}
+[data-theme="dark"] {
+  --bg: #0C0A1D;
+  --bg-pattern: radial-gradient(circle at 15% 15%,rgba(124,58,237,.06) 0%,transparent 50%),radial-gradient(circle at 85% 85%,rgba(79,70,229,.04) 0%,transparent 50%);
+  --surface: #1A1730;
+  --surface-hover: #231F3D;
+  --surface-glass: rgba(26,23,48,.85);
+  --border: #2D2950;
+  --border-light: #231F3D;
+  --text: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --primary-light: rgba(124,58,237,.2);
+  --primary-50: rgba(124,58,237,.12);
+  --shadow: 0 2px 8px rgba(0,0,0,.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.3);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.5);
+  --code-bg: #13112A;
+  --code-border: #2D2950;
+}
+
+/* ── Reset ─────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);background-image:var(--bg-pattern);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+button{cursor:pointer;font-family:inherit}
+::selection{background:var(--primary-light);color:var(--primary)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── Navbar ────────────────────────────────── */
+.navbar{background:var(--surface-glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 0;position:sticky;top:0;z-index:100}
+.navbar-inner{max-width:960px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-left{display:flex;align-items:center;gap:12px}
+.logo-icon{width:34px;height:34px;background:var(--gradient);border-radius:9px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(124,58,237,.35);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.logo-icon:hover{transform:rotate(-5deg) scale(1.05)}
+.logo-text{font-size:1.15rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-right{display:flex;gap:10px;align-items:center}
+.nav-link{padding:8px 16px;border-radius:50px;font-size:.82rem;font-weight:600;text-decoration:none;color:var(--text-secondary);border:1.5px solid var(--border);background:var(--surface);transition:all var(--transition)}
+.nav-link:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
+.theme-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text-secondary);transition:all var(--transition)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+
+/* ── Hero ──────────────────────────────────── */
+.hero{text-align:center;padding:56px 24px 40px}
+.hero h1{font-size:2.2rem;font-weight:800;margin-bottom:10px}
+.hero h1 span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--text-secondary);font-size:1rem;max-width:520px;margin:0 auto}
+.base-url-box{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 20px;background:var(--surface);border:1px solid var(--border);border-radius:50px;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--primary);font-weight:500}
+.base-url-box .label{color:var(--text-muted);font-family:'Inter',sans-serif;font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+
+/* ── Container ─────────────────────────────── */
+.container{max-width:960px;margin:0 auto;padding:0 24px 60px}
+
+/* ── Endpoint Card ─────────────────────────── */
+.endpoint{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:16px;transition:all var(--transition);overflow:hidden}
+.endpoint:hover{box-shadow:var(--shadow-md);border-color:var(--primary);transform:translateY(-2px)}
+.endpoint-header{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer;user-select:none}
+.method-badge{padding:5px 14px;border-radius:6px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-family:'JetBrains Mono',monospace;flex-shrink:0}
+.method-GET{background:#D1FAE5;color:#059669}
+.method-POST{background:#DBEAFE;color:#2563EB}
+.method-PUT{background:#FEF3C7;color:#D97706}
+.method-DELETE{background:#FEE2E2;color:#DC2626}
+[data-theme="dark"] .method-GET{background:rgba(5,150,105,.15)}
+[data-theme="dark"] .method-POST{background:rgba(37,99,235,.15)}
+[data-theme="dark"] .method-PUT{background:rgba(217,119,6,.15)}
+[data-theme="dark"] .method-DELETE{background:rgba(220,38,38,.15)}
+.endpoint-url{font-family:'JetBrains Mono',monospace;font-size:.88rem;font-weight:600;color:var(--text)}
+.endpoint-desc{margin-left:auto;font-size:.82rem;color:var(--text-secondary);font-weight:500;white-space:nowrap}
+.chevron{margin-left:12px;color:var(--text-muted);transition:transform var(--transition);flex-shrink:0}
+.endpoint.open .chevron{transform:rotate(180deg)}
+
+.endpoint-body{display:none;padding:0 24px 24px;border-top:1px solid var(--border-light);animation:slideDown .25s ease}
+.endpoint.open .endpoint-body{display:block}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Sub-sections inside endpoint ──────────── */
+.section-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:20px 0 10px}
+.param-table{width:100%;border-collapse:collapse;font-size:.84rem}
+.param-table th{text-align:left;padding:8px 12px;background:var(--surface-hover);color:var(--text-secondary);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border-light)}
+.param-table td{padding:8px 12px;border-bottom:1px solid var(--border-light);color:var(--text-secondary)}
+.param-table td:first-child{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text);font-size:.82rem}
+.param-table tr:last-child td{border-bottom:none}
+.param-required{color:var(--primary);font-size:.7rem;font-weight:700;margin-left:4px}
+
+.code-block{background:var(--code-bg);border:1px solid var(--code-border);border-radius:var(--radius-sm);padding:16px 20px;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.6;overflow-x:auto;white-space:pre;color:var(--text-secondary)}
+.code-block .key{color:#7C3AED}
+.code-block .str{color:#059669}
+.code-block .num{color:#2563EB}
+.code-block .bool{color:#D97706}
+.code-block .null{color:#9CA3AF}
+
+/* ── Status Codes ──────────────────────────── */
+.status-section{margin-top:40px}
+.status-section h2{font-size:1.3rem;font-weight:800;margin-bottom:16px}
+.status-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.status-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;display:flex;align-items:center;gap:14px;transition:all var(--transition)}
+.status-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.status-code{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.1rem;min-width:40px}
+.status-code.s2xx{color:#059669}
+.status-code.s4xx{color:#D97706}
+.status-code.s5xx{color:#DC2626}
+.status-info .status-name{font-weight:600;font-size:.88rem;color:var(--text)}
+.status-info .status-desc{font-size:.78rem;color:var(--text-secondary);margin-top:2px}
+
+/* ── Responsive ────────────────────────────── */
+@media(max-width:768px){
+  .hero h1{font-size:1.6rem}
+  .endpoint-header{flex-wrap:wrap;gap:8px}
+  .endpoint-desc{margin-left:0;order:3;flex-basis:100%;white-space:normal}
+  .status-grid{grid-template-columns:1fr}
+  .nav-link span{display:none}
+}
+@media(max-width:480px){
+  .hero{padding:36px 16px 28px}
+  .container{padding:0 16px 40px}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="nav-left">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <span class="logo-text">StudentHub API</span>
+    </div>
+    <div class="nav-right">
+      <a href="/" class="nav-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> <span>Dashboard</span></a>
+      <button class="theme-btn" id="themeBtn" title="Toggle dark mode">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1><span>API</span> Documentation</h1>
+  <p>Complete reference for the Student Management REST API. All endpoints return JSON responses.</p>
+  <div class="base-url-box">
+    <span class="label">Base URL</span>
+    http://localhost:5000/api/students
+  </div>
+</section>
+
+<!-- Endpoints -->
+<div class="container">
+
+  <!-- POST /api/students -->
+  <div class="endpoint" id="ep-create">
+    <div class="endpoint-header" onclick="toggle('ep-create')">
+      <span class="method-badge method-POST">POST</span>
+      <span class="endpoint-url">/api/students</span>
+      <span class="endpoint-desc">Register a new student</span>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label">Request Body</div>
+      <table class="param-table">
+        <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+        <tr><td>name <span class="param-required">*</span></td><td>string</td><td>Full name of the student</td></tr>
+        <tr><td>email <span class="param-required">*</span></td><td>string</td><td>Email address (must be unique)</td></tr>
+        <tr><td>phone <span class="param-required">*</span></td><td>string</td><td>Phone number</td></tr>
+        <tr><td>age <span class="param-required">*</span></td><td>number</td><td>Age (15–60)</td></tr>
+        <tr><td>student_id <span class="param-required">*</span></td><td>string</td><td>Unique student identifier</td></tr>
+        <tr><td>course <span class="param-required">*</span></td><td>string</td><td>Course name</td></tr>
+        <tr><td>year</td><td>string</td><td>Year of study (default: "1st")</td></tr>
+      </table>
+      <div class="section-label">Example Request</div>
+      <div class="code-block">{
+  <span class="key">"name"</span>: <span class="str">"John Doe"</span>,
+  <span class="key">"email"</span>: <span class="str">"john@example.com"</span>,
+  <span class="key">"phone"</span>: <span class="str">"9876543210"</span>,
+  <span class="key">"age"</span>: <span class="num">20</span>,
+  <span class="key">"student_id"</span>: <span class="str">"STU2024001"</span>,
+  <span class="key">"course"</span>: <span class="str">"Computer Science"</span>,
+  <span class="key">"year"</span>: <span class="str">"2nd"</span>
+}</div>
+      <div class="section-label">Response — 201 Created</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">true</span>,
+  <span class="key">"message"</span>: <span class="str">"Student registered successfully"</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"id"</span>: <span class="num">1</span>,
+    <span class="key">"name"</span>: <span class="str">"John Doe"</span>,
+    <span class="key">"email"</span>: <span class="str">"john@example.com"</span>,
+    <span class="key">"phone"</span>: <span class="str">"9876543210"</span>,
+    <span class="key">"age"</span>: <span class="num">20</span>,
+    <span class="key">"student_id"</span>: <span class="str">"STU2024001"</span>,
+    <span class="key">"course"</span>: <span class="str">"Computer Science"</span>,
+    <span class="key">"year"</span>: <span class="str">"2nd"</span>,
+    <span class="key">"created_at"</span>: <span class="str">"2026-12-14T10:00:00.000Z"</span>,
+    <span class="key">"updated_at"</span>: <span class="str">"2026-12-14T10:00:00.000Z"</span>
+  }
+}</div>
+      <div class="section-label">Error — 400 Validation</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">false</span>,
+  <span class="key">"errors"</span>: [<span class="str">"Name is required"</span>, <span class="str">"Email is required"</span>]
+}</div>
+      <div class="section-label">Error — 409 Duplicate</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">false</span>,
+  <span class="key">"message"</span>: <span class="str">"A student with this email or student ID already exists"</span>
+}</div>
+    </div>
+  </div>
+
+  <!-- GET /api/students -->
+  <div class="endpoint" id="ep-all">
+    <div class="endpoint-header" onclick="toggle('ep-all')">
+      <span class="method-badge method-GET">GET</span>
+      <span class="endpoint-url">/api/students</span>
+      <span class="endpoint-desc">Get all students (paginated)</span>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label">Query Parameters</div>
+      <table class="param-table">
+        <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+        <tr><td>search</td><td>string</td><td>Search by name, email, or student ID</td></tr>
+        <tr><td>course</td><td>string</td><td>Filter by exact course name</td></tr>
+        <tr><td>sort</td><td>string</td><td>Sort field: name, email, age, course, created_at</td></tr>
+        <tr><td>order</td><td>string</td><td>Sort direction: asc or desc (default: desc)</td></tr>
+        <tr><td>page</td><td>number</td><td>Page number (default: 1)</td></tr>
+        <tr><td>limit</td><td>number</td><td>Results per page (default: 10, max: 100)</td></tr>
+      </table>
+      <div class="section-label">Example — <code style="font-size:.78rem;background:var(--code-bg);padding:2px 6px;border-radius:4px">/api/students?search=john&amp;page=1&amp;limit=5&amp;sort=name&amp;order=asc</code></div>
+      <div class="section-label">Response — 200 OK</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">true</span>,
+  <span class="key">"count"</span>: <span class="num">5</span>,
+  <span class="key">"total"</span>: <span class="num">42</span>,
+  <span class="key">"page"</span>: <span class="num">1</span>,
+  <span class="key">"totalPages"</span>: <span class="num">9</span>,
+  <span class="key">"data"</span>: [
+    { <span class="key">"id"</span>: <span class="num">1</span>, <span class="key">"name"</span>: <span class="str">"John Doe"</span>, ... }
+  ]
+}</div>
+    </div>
+  </div>
+
+  <!-- GET /api/students/stats -->
+  <div class="endpoint" id="ep-stats">
+    <div class="endpoint-header" onclick="toggle('ep-stats')">
+      <span class="method-badge method-GET">GET</span>
+      <span class="endpoint-url">/api/students/stats</span>
+      <span class="endpoint-desc">Dashboard statistics</span>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label">Response — 200 OK</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">true</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"total"</span>: <span class="num">42</span>,
+    <span class="key">"avgAge"</span>: <span class="num">21</span>,
+    <span class="key">"courses"</span>: [
+      { <span class="key">"course"</span>: <span class="str">"Computer Science"</span>, <span class="key">"count"</span>: <span class="num">15</span> },
+      { <span class="key">"course"</span>: <span class="str">"Electronics"</span>, <span class="key">"count"</span>: <span class="num">10</span> }
+    ],
+    <span class="key">"recent"</span>: [
+      { <span class="key">"id"</span>: <span class="num">42</span>, <span class="key">"name"</span>: <span class="str">"Jane Smith"</span>, ... }
+    ]
+  }
+}</div>
+    </div>
+  </div>
+
+  <!-- GET /api/students/:id -->
+  <div class="endpoint" id="ep-one">
+    <div class="endpoint-header" onclick="toggle('ep-one')">
+      <span class="method-badge method-GET">GET</span>
+      <span class="endpoint-url">/api/students/:id</span>
+      <span class="endpoint-desc">Get a student by ID</span>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label">URL Parameters</div>
+      <table class="param-table">
+        <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+        <tr><td>id <span class="param-required">*</span></td><td>number</td><td>Student record ID</td></tr>
+      </table>
+      <div class="section-label">Response — 200 OK</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">true</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"id"</span>: <span class="num">1</span>,
+    <span class="key">"name"</span>: <span class="str">"John Doe"</span>,
+    <span class="key">"email"</span>: <span class="str">"john@example.com"</span>,
+    ...
+  }
+}</div>
+      <div class="section-label">Error — 404 Not Found</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">false</span>,
+  <span class="key">"message"</span>: <span class="str">"Student not found"</span>
+}</div>
+    </div>
+  </div>
+
+  <!-- PUT /api/students/:id -->
+  <div class="endpoint" id="ep-update">
+    <div class="endpoint-header" onclick="toggle('ep-update')">
+      <span class="method-badge method-PUT">PUT</span>
+      <span class="endpoint-url">/api/students/:id</span>
+      <span class="endpoint-desc">Update a student</span>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label">URL Parameters</div>
+      <table class="param-table">
+        <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+        <tr><td>id <span class="param-required">*</span></td><td>number</td><td>Student record ID</td></tr>
+      </table>
+      <div class="section-label">Request Body</div>
+      <table class="param-table">
+        <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+        <tr><td>name <span class="param-required">*</span></td><td>string</td><td>Full name</td></tr>
+        <tr><td>email <span class="param-required">*</span></td><td>string</td><td>Email (unique)</td></tr>
+        <tr><td>phone <span class="param-required">*</span></td><td>string</td><td>Phone number</td></tr>
+        <tr><td>age <span class="param-required">*</span></td><td>number</td><td>Age (15–60)</td></tr>
+        <tr><td>student_id <span class="param-required">*</span></td><td>string</td><td>Student ID (unique)</td></tr>
+        <tr><td>course <span class="param-required">*</span></td><td>string</td><td>Course name</td></tr>
+        <tr><td>year</td><td>string</td><td>Year of study</td></tr>
+      </table>
+      <div class="section-label">Response — 200 OK</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">true</span>,
+  <span class="key">"message"</span>: <span class="str">"Student updated successfully"</span>,
+  <span class="key">"data"</span>: { ... }
+}</div>
+    </div>
+  </div>
+
+  <!-- DELETE /api/students/:id -->
+  <div class="endpoint" id="ep-delete">
+    <div class="endpoint-header" onclick="toggle('ep-delete')">
+      <span class="method-badge method-DELETE">DELETE</span>
+      <span class="endpoint-url">/api/students/:id</span>
+      <span class="endpoint-desc">Delete a student</span>
+      <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label">URL Parameters</div>
+      <table class="param-table">
+        <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+        <tr><td>id <span class="param-required">*</span></td><td>number</td><td>Student record ID</td></tr>
+      </table>
+      <div class="section-label">Response — 200 OK</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">true</span>,
+  <span class="key">"message"</span>: <span class="str">"Student deleted successfully"</span>
+}</div>
+      <div class="section-label">Error — 404 Not Found</div>
+      <div class="code-block">{
+  <span class="key">"success"</span>: <span class="bool">false</span>,
+  <span class="key">"message"</span>: <span class="str">"Student not found"</span>
+}</div>
+    </div>
+  </div>
+
+  <!-- Status Codes -->
+  <section class="status-section">
+    <h2>HTTP Status Codes</h2>
+    <div class="status-grid">
+      <div class="status-card">
+        <span class="status-code s2xx">200</span>
+        <div class="status-info"><div class="status-name">OK</div><div class="status-desc">Request succeeded — data returned</div></div>
+      </div>
+      <div class="status-card">
+        <span class="status-code s2xx">201</span>
+        <div class="status-info"><div class="status-name">Created</div><div class="status-desc">New student registered successfully</div></div>
+      </div>
+      <div class="status-card">
+        <span class="status-code s4xx">400</span>
+        <div class="status-info"><div class="status-name">Bad Request</div><div class="status-desc">Validation error — check the errors array</div></div>
+      </div>
+      <div class="status-card">
+        <span class="status-code s4xx">404</span>
+        <div class="status-info"><div class="status-name">Not Found</div><div class="status-desc">Student with the given ID does not exist</div></div>
+      </div>
+      <div class="status-card">
+        <span class="status-code s4xx">409</span>
+        <div class="status-info"><div class="status-name">Conflict</div><div class="status-desc">Duplicate email or student ID</div></div>
+      </div>
+      <div class="status-card">
+        <span class="status-code s5xx">500</span>
+        <div class="status-info"><div class="status-name">Server Error</div><div class="status-desc">Internal error — check server logs</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+function toggle(id){document.getElementById(id).classList.toggle('open')}
+
+// Dark mode
+const btn=document.getElementById('themeBtn');
+const sun=btn.querySelector('.icon-sun');
+const moon=btn.querySelector('.icon-moon');
+function applyTheme(dark){
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  sun.style.display=dark?'none':'block';
+  moon.style.display=dark?'block':'none';
+  localStorage.setItem('theme',dark?'dark':'light');
+}
+btn.addEventListener('click',()=>{
+  applyTheme(document.documentElement.getAttribute('data-theme')!=='dark');
+});
+applyTheme(localStorage.getItem('theme')==='dark');
+</script>
+</body>
+</html>

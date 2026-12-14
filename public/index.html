@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudentHub — Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#7C3AED;--primary-hover:#6D28D9;--primary-light:#EDE9FE;--primary-50:rgba(124,58,237,.08);--primary-glow:rgba(124,58,237,.35);--gradient:linear-gradient(135deg,#7C3AED,#4F46E5,#818CF8);--danger:#EF4444;--danger-light:#FEE2E2;--success:#10B981;--success-light:#D1FAE5;--warning:#F59E0B;--warning-light:#FEF3C7;--info:#3B82F6;--info-light:#DBEAFE;--bg:#F5F3FF;--surface:#FFF;--surface-hover:#F9FAFB;--surface-glass:rgba(255,255,255,.8);--border:#E5E7EB;--border-light:#F3F4F6;--text:#111827;--text-secondary:#6B7280;--text-muted:#9CA3AF;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 12px rgba(0,0,0,.08);--shadow-lg:0 12px 40px rgba(0,0,0,.12);--shadow-glow:0 4px 20px var(--primary-glow);--radius:12px;--radius-lg:16px;--transition:.2s cubic-bezier(.4,0,.2,1)}
+[data-theme="dark"]{--bg:#0C0A1D;--surface:#1A1730;--surface-hover:#231F3D;--surface-glass:rgba(26,23,48,.85);--border:#2D2950;--border-light:#231F3D;--text:#F1F5F9;--text-secondary:#94A3B8;--text-muted:#64748B;--primary-light:rgba(124,58,237,.2);--primary-50:rgba(124,58,237,.12);--danger-light:rgba(239,68,68,.15);--success-light:rgba(16,185,129,.15);--warning-light:rgba(245,158,11,.15);--info-light:rgba(59,130,246,.15);--shadow:0 2px 8px rgba(0,0,0,.3);--shadow-md:0 4px 16px rgba(0,0,0,.3);--shadow-lg:0 12px 40px rgba(0,0,0,.5);--shadow-glow:0 4px 25px rgba(124,58,237,.3)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+button{cursor:pointer;font-family:inherit}input,select,textarea{font-family:inherit}
+::selection{background:var(--primary-light);color:var(--primary)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* Navbar */
+.nav{background:var(--surface-glass);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:14px 0;position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{width:36px;height:36px;background:var(--gradient);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-glow);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.logo:hover .logo-icon{transform:rotate(-5deg) scale(1.05)}
+.logo-text{font-size:1.25rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;align-items:center;gap:10px}
+.nav-link{padding:8px 16px;border:1.5px solid var(--border);border-radius:50px;background:var(--surface);color:var(--text-secondary);font-size:.85rem;font-weight:600;text-decoration:none;transition:all var(--transition)}
+.nav-link:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.theme-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);color:var(--text-secondary);transition:all var(--transition)}
+.theme-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+
+/* Container */
+.container{max-width:1200px;margin:0 auto;padding:24px}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;display:flex;align-items:center;gap:16px;transition:all var(--transition);position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat:nth-child(1)::before{background:var(--gradient)}.stat:nth-child(2)::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}.stat:nth-child(3)::before{background:linear-gradient(90deg,#10B981,#34D399)}.stat:nth-child(4)::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.stat-icon{width:48px;height:48px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.si-purple{background:var(--primary-light);color:var(--primary)}.si-blue{background:var(--info-light);color:var(--info)}.si-green{background:var(--success-light);color:var(--success)}.si-yellow{background:var(--warning-light);color:var(--warning)}
+.stat-num{font-size:1.75rem;font-weight:800;line-height:1.1}.stat-label{font-size:.8rem;color:var(--text-secondary);font-weight:500;margin-top:2px}
+
+/* Course chart */
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px}
+.widget-title{font-size:1rem;font-weight:700;margin-bottom:16px}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bar-label{font-size:.8rem;font-weight:600;color:var(--text-secondary);min-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:10px;background:var(--border-light);border-radius:10px;overflow:hidden}
+.bar-fill{height:100%;border-radius:10px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.bar-count{font-size:.78rem;font-weight:700;min-width:24px;text-align:right}
+.recent-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius);transition:all var(--transition);cursor:default}
+.recent-item:hover{background:var(--surface-hover);transform:translateX(4px)}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:white;flex-shrink:0}
+.recent-name{font-size:.88rem;font-weight:600}.recent-meta{font-size:.75rem;color:var(--text-muted)}
+.recent-tag{font-size:.7rem;padding:2px 10px;border-radius:20px;font-weight:600;background:var(--primary-light);color:var(--primary);margin-left:auto}
+
+/* Controls */
+.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.controls-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.section-title{font-size:1.3rem;font-weight:800}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--border);border-radius:50px;padding:8px 16px;min-width:260px;transition:all var(--transition)}
+.search-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-50)}
+.search-box svg{color:var(--text-muted);flex-shrink:0}
+.search-box input{border:none;outline:none;background:none;font-size:.875rem;color:var(--text);width:100%}
+.search-box input::placeholder{color:var(--text-muted)}
+.filter-select{padding:9px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:50px;font-size:.85rem;color:var(--text-secondary);font-weight:500;transition:all var(--transition)}
+.filter-select:hover{border-color:var(--primary)}.filter-select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-50)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border:none;border-radius:50px;font-size:.875rem;font-weight:600;transition:all var(--transition);white-space:nowrap}
+.btn-primary{background:var(--gradient);color:white;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;inset:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:translateX(-100%);transition:transform .6s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-glow)}.btn-primary:hover::after{transform:translateX(100%)}
+.btn-secondary{background:var(--surface);color:var(--text-secondary);border:1.5px solid var(--border)}.btn-secondary:hover{background:var(--surface-hover);color:var(--text)}
+.btn-danger{background:linear-gradient(135deg,#EF4444,#DC2626);color:white}.btn-danger:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(239,68,68,.35)}
+.btn-sm{padding:6px 14px;font-size:.8rem}
+
+/* Table */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:14px 20px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);border-bottom:1px solid var(--border);background:var(--surface-hover)}
+td{padding:14px 20px;font-size:.88rem;border-bottom:1px solid var(--border-light)}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:all var(--transition)}
+tbody tr:hover{background:var(--primary-50)}
+.td-name{font-weight:600;color:var(--text)}.td-email{color:var(--text-secondary)}
+.tag{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600}
+.tag-course{background:var(--primary-light);color:var(--primary)}.tag-year{background:var(--info-light);color:var(--info)}
+.td-actions{display:flex;gap:6px}
+.act-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border);border-radius:8px;background:none;color:var(--text-muted);transition:all var(--transition)}
+.act-btn:hover{border-color:var(--primary);color:var(--primary);transform:scale(1.1)}
+.act-btn.del:hover{border-color:var(--danger);color:var(--danger)}
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px}
+.page-btn{padding:6px 12px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-secondary);font-size:.85rem;font-weight:600;transition:all var(--transition)}
+.page-btn:hover{border-color:var(--primary);color:var(--primary)}.page-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+.page-btn:disabled{opacity:.4;cursor:default;transform:none}
+.page-info{font-size:.85rem;color:var(--text-muted);font-weight:500}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:20px;width:100%;max-width:520px;box-shadow:var(--shadow-lg);animation:modalIn .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes modalIn{from{transform:translateY(24px) scale(.95);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.modal-sm{max-width:420px}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:24px 28px 0}
+.modal-header h2{font-size:1.2rem;font-weight:700}
+.modal-close{background:none;border:none;color:var(--text-muted);padding:6px;border-radius:8px;transition:all var(--transition)}
+.modal-close:hover{color:var(--text);background:var(--surface-hover);transform:rotate(90deg)}
+.modal-body{padding:20px 28px 28px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:.82rem;font-weight:600;margin-bottom:7px}
+.required{color:var(--danger)}
+.form-input{width:100%;padding:11px 16px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.9rem;color:var(--text);background:var(--surface);transition:all var(--transition)}
+.form-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-50)}
+.form-input.err{border-color:var(--danger)}
+.form-err{font-size:.78rem;color:var(--danger);margin-top:4px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.delete-icon{width:64px;height:64px;background:var(--danger-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:24px auto 0;color:var(--danger)}
+.delete-msg{padding:12px 28px;color:var(--text-secondary);font-size:.9rem;line-height:1.6;text-align:center}
+.delete-actions{display:flex;justify-content:center;gap:10px;padding:0 28px 24px}
+
+/* Toast */
+.toast-container{position:fixed;top:20px;right:20px;z-index:300;display:flex;flex-direction:column;gap:10px}
+.toast{display:flex;align-items:center;gap:10px;padding:14px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);font-size:.875rem;font-weight:500;animation:toastIn .4s cubic-bezier(.34,1.56,.64,1);min-width:280px}
+.toast.success{border-left:4px solid var(--success)}.toast.error{border-left:4px solid var(--danger)}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+/* Empty */
+.empty{text-align:center;padding:60px 20px;color:var(--text-muted)}
+.empty-icon{width:100px;height:100px;background:linear-gradient(135deg,rgba(124,58,237,.08),rgba(79,70,229,.03));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.empty h3{font-size:1.1rem;color:var(--text-secondary);margin-bottom:6px;font-weight:700}.empty p{font-size:.88rem}
+
+/* Responsive */
+@media(max-width:1024px){.stats{grid-template-columns:1fr 1fr}.widgets{grid-template-columns:1fr}}
+@media(max-width:768px){.stats{grid-template-columns:1fr 1fr;gap:10px}.controls{flex-direction:column;align-items:flex-start}.controls-left{width:100%}.search-box{flex:1;min-width:0}.table-wrap{overflow-x:auto}.form-row{grid-template-columns:1fr}.nav-link span{display:none}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.stat{padding:14px}.stat-num{font-size:1.3rem}.btn span{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="nav-inner">
+  <a href="/" class="logo">
+    <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <span class="logo-text">StudentHub</span>
+  </a>
+  <div class="nav-links">
+    <a href="/docs" class="nav-link">📄 <span>API Docs</span></a>
+    <button class="theme-btn" id="themeBtn" title="Toggle dark mode">🌙</button>
+    <button class="btn btn-primary" onclick="openModal()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>Add Student</span>
+    </button>
+  </div>
+</div></nav>
+
+<div class="container">
+  <!-- Stats -->
+  <div class="stats" id="stats">
+    <div class="stat"><div class="stat-icon si-purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Students</div></div></div>
+    <div class="stat"><div class="stat-icon si-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div><div class="stat-num" id="statCourses">0</div><div class="stat-label">Courses</div></div></div>
+    <div class="stat"><div class="stat-icon si-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="stat-num" id="statRecent">0</div><div class="stat-label">Recent (5)</div></div></div>
+    <div class="stat"><div class="stat-icon si-yellow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="stat-num" id="statAge">—</div><div class="stat-label">Avg Age</div></div></div>
+  </div>
+
+  <!-- Widgets -->
+  <div class="widgets" id="widgets" style="display:none">
+    <div class="widget"><div class="widget-title">Course Distribution</div><div id="courseChart"></div></div>
+    <div class="widget"><div class="widget-title">Recently Registered</div><div id="recentList"></div></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <h2 class="section-title" id="tableTitle">Students (0)</h2>
+    <div class="controls-left">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search students...">
+      </div>
+      <select class="filter-select" id="courseFilter"><option value="">All Courses</option></select>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Year</th><th>Age</th><th>Actions</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="pagination" id="pagination"></div>
+  </div>
+  <div class="empty" id="emptyState" style="display:none">
+    <div class="empty-icon"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" style="opacity:.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="11" x2="23" y2="11"/></svg></div>
+    <h3>No students found</h3><p>Register your first student to get started!</p>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" id="formModal"><div class="modal">
+  <div class="modal-header"><h2 id="formTitle">Add Student</h2><button class="modal-close" onclick="closeModal()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <form class="modal-body" id="studentForm" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group"><label>Full Name <span class="required">*</span></label><input class="form-input" id="fName" placeholder="John Doe"></div>
+      <div class="form-group"><label>Student ID <span class="required">*</span></label><input class="form-input" id="fSid" placeholder="STU2024001"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Email <span class="required">*</span></label><input class="form-input" id="fEmail" type="email" placeholder="john@example.com"></div>
+      <div class="form-group"><label>Phone <span class="required">*</span></label><input class="form-input" id="fPhone" placeholder="9876543210"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Age <span class="required">*</span></label><input class="form-input" id="fAge" placeholder="20"></div>
+      <div class="form-group"><label>Year</label><select class="form-input" id="fYear"><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option></select></div>
+    </div>
+    <div class="form-group"><label>Course <span class="required">*</span></label><select class="form-input" id="fCourse"><option value="">Select course</option><option>Computer Science</option><option>Information Technology</option><option>Electronics</option><option>Mechanical</option><option>Civil</option><option>Electrical</option><option>Business</option><option>Other</option></select></div>
+    <div id="formErrors"></div>
+    <div class="form-actions"><button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary" id="formSubmitBtn">Register</button></div>
+  </form>
+</div></div>
+
+<!-- Delete Modal -->
+<div class="modal-overlay" id="deleteModal"><div class="modal modal-sm">
+  <div class="delete-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+  <div class="modal-header" style="justify-content:center"><h2>Delete Student</h2></div>
+  <p class="delete-msg">Are you sure you want to delete <strong id="deleteName"></strong>?<br>This action cannot be undone.</p>
+  <div class="delete-actions"><button class="btn btn-secondary" onclick="closeDelete()">Cancel</button><button class="btn btn-danger" id="deleteConfirm">Delete</button></div>
+</div></div>
+
+<div class="toast-container" id="toasts"></div>
+
+<script>
+const API = window.location.origin + '/api/students';
+let editId = null, deleteId = null, currentPage = 1;
+const COLORS = ['#7C3AED','#3B82F6','#10B981','#F59E0B','#EF4444','#EC4899','#06B6D4','#8B5CF6'];
+
+// Theme
+const saved = localStorage.getItem('theme');
+if (saved) document.documentElement.setAttribute('data-theme', saved);
+document.getElementById('themeBtn').onclick = () => {
+  const d = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', d ? 'light' : 'dark');
+  localStorage.setItem('theme', d ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = d ? '🌙' : '☀️';
+};
+if (document.documentElement.getAttribute('data-theme') === 'dark') document.getElementById('themeBtn').textContent = '☀️';
+
+function toast(msg, type='success') {
+  const d = document.createElement('div');
+  d.className = 'toast ' + type;
+  d.innerHTML = `<span>${msg}</span>`;
+  document.getElementById('toasts').appendChild(d);
+  setTimeout(() => { d.style.opacity = '0'; d.style.transform = 'translateX(40px)'; d.style.transition = 'all .3s'; setTimeout(() => d.remove(), 300); }, 3000);
+}
+
+async function loadStats() {
+  try {
+    const r = await fetch(API + '/stats');
+    const j = await r.json();
+    if (!j.success) return;
+    const d = j.data;
+    animateNum('statTotal', d.total);
+    animateNum('statCourses', d.courses.length);
+    animateNum('statRecent', d.recent.length);
+    document.getElementById('statAge').textContent = d.avgAge || '—';
+
+    if (d.total > 0) {
+      document.getElementById('widgets').style.display = '';
+      const max = d.courses[0]?.count || 1;
+      document.getElementById('courseChart').innerHTML = d.courses.map((c, i) =>
+        `<div class="bar-row"><span class="bar-label">${esc(c.course)}</span><div class="bar-track"><div class="bar-fill" style="width:${(c.count/max)*100}%;background:${COLORS[i%8]}"></div></div><span class="bar-count">${c.count}</span></div>`
+      ).join('');
+      document.getElementById('recentList').innerHTML = d.recent.map((s, i) => {
+        const init = s.name.split(' ').map(w=>w[0]).join('').slice(0,2);
+        return `<div class="recent-item"><div class="avatar" style="background:${COLORS[i%8]}">${esc(init)}</div><div><div class="recent-name">${esc(s.name)}</div><div class="recent-meta">${esc(s.student_id)}</div></div><span class="recent-tag">${esc(s.course)}</span></div>`;
+      }).join('');
+
+      const cf = document.getElementById('courseFilter');
+      const cur = cf.value;
+      cf.innerHTML = '<option value="">All Courses</option>' + d.courses.map(c => `<option>${esc(c.course)}</option>`).join('');
+      cf.value = cur;
+    } else {
+      document.getElementById('widgets').style.display = 'none';
+    }
+  } catch(e) { console.error(e); }
+}
+
+function animateNum(id, target) {
+  const el = document.getElementById(id);
+  const start = parseInt(el.textContent) || 0;
+  if (start === target) { el.textContent = target; return; }
+  const dur = 500, t0 = performance.now();
+  (function tick(now) {
+    const p = Math.min((now - t0) / dur, 1);
+    el.textContent = Math.round(start + (target - start) * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+
+async function loadTable() {
+  const search = document.getElementById('searchInput').value;
+  const course = document.getElementById('courseFilter').value;
+  const params = new URLSearchParams({ page: currentPage, limit: 10 });
+  if (search) params.set('search', search);
+  if (course) params.set('course', course);
+
+  try {
+    const r = await fetch(API + '?' + params);
+    const j = await r.json();
+    if (!j.success) return;
+
+    document.getElementById('tableTitle').textContent = `Students (${j.total})`;
+    const tbody = document.getElementById('tableBody');
+
+    if (j.data.length === 0) {
+      tbody.innerHTML = '';
+      document.getElementById('emptyState').style.display = '';
+      document.getElementById('pagination').innerHTML = '';
+      return;
+    }
+    document.getElementById('emptyState').style.display = 'none';
+
+    tbody.innerHTML = j.data.map(s => `<tr>
+      <td class="td-name">${esc(s.name)}</td>
+      <td class="td-email">${esc(s.email)}</td>
+      <td>${esc(s.phone)}</td>
+      <td><span class="tag tag-course">${esc(s.course)}</span></td>
+      <td><span class="tag tag-year">${esc(s.year)}</span></td>
+      <td>${s.age}</td>
+      <td><div class="td-actions">
+        <button class="act-btn" title="Edit" onclick="openEdit(${s.id})"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+        <button class="act-btn del" title="Delete" onclick="openDelete(${s.id},'${esc(s.name)}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+      </div></td>
+    </tr>`).join('');
+
+    let pg = '';
+    pg += `<button class="page-btn" ${j.page<=1?'disabled':''} onclick="goPage(${j.page-1})">← Prev</button>`;
+    for (let i = 1; i <= j.totalPages; i++) pg += `<button class="page-btn ${i===j.page?'active':''}" onclick="goPage(${i})">${i}</button>`;
+    pg += `<button class="page-btn" ${j.page>=j.totalPages?'disabled':''} onclick="goPage(${j.page+1})">Next →</button>`;
+    pg += `<span class="page-info">${j.count} of ${j.total}</span>`;
+    document.getElementById('pagination').innerHTML = pg;
+  } catch(e) { toast('Failed to load students', 'error'); }
+}
+
+function goPage(p) { currentPage = p; loadTable(); }
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// Modal
+function openModal(student = null) {
+  editId = student ? student.id : null;
+  document.getElementById('formTitle').textContent = student ? 'Edit Student' : 'Add Student';
+  document.getElementById('formSubmitBtn').textContent = student ? 'Save Changes' : 'Register';
+  document.getElementById('fName').value = student?.name || '';
+  document.getElementById('fSid').value = student?.student_id || '';
+  document.getElementById('fEmail').value = student?.email || '';
+  document.getElementById('fPhone').value = student?.phone || '';
+  document.getElementById('fAge').value = student?.age || '';
+  document.getElementById('fYear').value = student?.year || '1st';
+  document.getElementById('fCourse').value = student?.course || '';
+  document.getElementById('formErrors').innerHTML = '';
+  document.getElementById('formModal').classList.add('open');
+}
+function closeModal() { document.getElementById('formModal').classList.remove('open'); editId = null; }
+
+async function openEdit(id) {
+  try {
+    const r = await fetch(API + '/' + id);
+    const j = await r.json();
+    if (j.success) openModal(j.data);
+  } catch(e) { toast('Failed to load student', 'error'); }
+}
+
+async function handleSubmit(e) {
+  e.preventDefault();
+  const data = {
+    name: document.getElementById('fName').value,
+    student_id: document.getElementById('fSid').value,
+    email: document.getElementById('fEmail').value,
+    phone: document.getElementById('fPhone').value,
+    age: document.getElementById('fAge').value,
+    year: document.getElementById('fYear').value,
+    course: document.getElementById('fCourse').value,
+  };
+
+  try {
+    const url = editId ? API + '/' + editId : API;
+    const method = editId ? 'PUT' : 'POST';
+    const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json();
+    if (!r.ok) {
+      document.getElementById('formErrors').innerHTML = (j.errors || [j.message]).map(e => `<div class="form-err">${esc(e)}</div>`).join('');
+      return;
+    }
+    toast(j.message);
+    closeModal();
+    loadStats();
+    loadTable();
+  } catch(e) { toast('Request failed', 'error'); }
+}
+
+// Delete
+function openDelete(id, name) {
+  deleteId = id;
+  document.getElementById('deleteName').textContent = name;
+  document.getElementById('deleteModal').classList.add('open');
+}
+function closeDelete() { document.getElementById('deleteModal').classList.remove('open'); deleteId = null; }
+document.getElementById('deleteConfirm').onclick = async () => {
+  if (!deleteId) return;
+  try {
+    const r = await fetch(API + '/' + deleteId, { method: 'DELETE' });
+    const j = await r.json();
+    if (j.success) { toast(j.message); closeDelete(); loadStats(); loadTable(); }
+    else toast(j.message, 'error');
+  } catch(e) { toast('Delete failed', 'error'); }
+};
+
+// Search & filter
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { currentPage = 1; loadTable(); }, 300); });
+document.getElementById('courseFilter').addEventListener('change', () => { currentPage = 1; loadTable(); });
+
+// Keyboard
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDelete(); }});
+
+// Init
+loadStats();
+loadTable();
+</script>
+</body>
+</html>
